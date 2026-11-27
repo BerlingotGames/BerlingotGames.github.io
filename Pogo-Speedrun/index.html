@@ -4,6 +4,15 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Pogo Speedrun | BerlingotGames</title>
+    <meta name="description" content="Play Pogo Speedrun for free in your browser. A BerlingotGames game.">
+    <meta property="og:title" content="Pogo Speedrun | BerlingotGames">
+    <meta property="og:description" content="Play Pogo Speedrun for free in your browser. A BerlingotGames game.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.berlingotgames.com/Pogo-Speedrun/">
+    <meta property="og:site_name" content="BerlingotGames">
+    <meta property="og:image" content="https://www.berlingotgames.com/images/Pogo-Speedrun.png">
+    <meta property="og:image:alt" content="Pogo Speedrun">
+    <link rel="canonical" href="https://www.berlingotgames.com/Pogo-Speedrun/">
     <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="shortcut icon" href="../favicon.ico" />
@@ -84,7 +93,7 @@
       // If you would like all file writes inside Unity Application.persistentDataPath
       // directory to automatically persist so that the contents are remembered when
       // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
+      config.autoSyncPersistentDataPath = true;
       // This autosyncing is currently not the default behavior to avoid regressing
       // existing user projects that might rely on the earlier manual
       // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
@@ -107,8 +116,16 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
+        // Scale the 1280x720 canvas down to fit smaller windows, keeping the footer visible.
+        var fitCanvas = function () {
+          if (document.fullscreenElement) return;
+          var footerHeight = 38;
+          var scale = Math.min(1, window.innerWidth / 1280, (window.innerHeight - footerHeight) / 720);
+          canvas.style.width = Math.floor(1280 * scale) + "px";
+          canvas.style.height = Math.floor(720 * scale) + "px";
+        };
+        fitCanvas();
+        window.addEventListener("resize", fitCanvas);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
@@ -121,11 +138,12 @@
               }).then((unityInstance) => {
                 document.querySelector("#unity-loading-bar").style.display = "none";
                 document.querySelector("#berlingot-logo-title-footer").onclick = () => {
-                    window.open("https://www.berlingotgames.com", "_blank");
+                    window.location.href = "/";
                 };
 
               }).catch((message) => {
-                alert(message);
+                document.querySelector("#unity-loading-bar").style.display = "none";
+                unityShowBanner(message, 'error');
               });
             };
 
