@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HN99G43CR5.com.BerlingotGames.Mind-The-Stairs"],
+        "components": [
+          { "/": "/Mind-The-Stairs/*" }
+        ]
+      }
+    ]
+  }
+}
