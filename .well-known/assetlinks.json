@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.BerlingotGames.MindTheStairsGame",
+      "sha256_cert_fingerprints": [
+        "89:51:CA:CE:47:E5:0C:CB:59:6E:8B:53:F0:02:88:39:05:0A:6D:58:97:5A:EE:B6:70:E5:28:0A:6E:EE:F9:0E",
+        "CB:E0:11:FF:F2:94:0A:21:30:80:00:55:08:52:5A:2A:87:F9:1F:37:8D:F9:48:16:6F:00:79:C6:C3:38:39:8B",
+        "A3:C2:AA:2E:3A:0C:D1:68:4F:38:33:EC:8E:C0:32:A2:AB:5E:1E:80:49:BC:4C:C7:0B:66:5E:C5:B6:81:2F:55"
+      ]
+    }
+  }
+]
